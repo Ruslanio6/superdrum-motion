@@ -21,14 +21,16 @@ ctx.scale(2,2);
 light.scale(2,2);
 const boosts = [];
 let lightFrame;
+const phone = $('.phone');
 function fit() {
-  const phone = $('.phone');
-  const gap = Math.min(32, innerWidth * .025, innerHeight * .032);
-  const scale = Math.min((innerWidth - gap*2) / phone.offsetWidth,
-                         (innerHeight - gap*2) / phone.offsetHeight, 1.25);
+  const {clientWidth: width, clientHeight: height} = document.body;
+  const gap = Math.min(32, width * .025, height * .032);
+  const scale = Math.min((width - gap*2) / phone.offsetWidth,
+                         (height - gap*2) / phone.offsetHeight, 1.25);
   phone.style.setProperty('--scale', scale);
 }
-addEventListener('resize', fit); fit();
+fit();
+new ResizeObserver(fit).observe(document.body);
 function draw(position) {
   const center = Math.round(position);
   for (let slot = center - 3; slot <= center + 3; slot++) {
