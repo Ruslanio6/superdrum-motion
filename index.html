@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#121214">
+  <title>Супербарабан</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+  <div class="hardware" aria-hidden="true">
+    <i class="action-key"></i><i class="volume-up"></i><i class="volume-down"></i>
+    <i class="power-key"></i><i class="camera-key"></i>
+    <div class="island"></div>
+  </div>
+<main id="stage">
+  <canvas class="glint" width="804" height="1748"></canvas>
+  <div class="halo"></div>
+  <header aria-hidden="true">9:41
+    <svg width="79" height="16" viewBox="0 0 79 16" fill="currentColor">
+      <path d="M1 14v-4h3v4zm5 0V7h3v7zm5 0V4h3v10zm5 0V1h3v13z"/>
+      <path d="M28 6Q36 -1 44 6M31 9Q36 5 41 9M34 12Q36 10 38 12" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <rect x="53" y="2" width="23" height="12" rx="3" fill="none" stroke="#999"/>
+      <rect x="55" y="4" width="19" height="8" rx="2"/><path d="M78 6v4" stroke="currentColor"/>
+    </svg>
+  </header>
+  <button class="reset" aria-label="Начать заново" title="Начать заново"></button>
+  <section class="intro"><h1>Нажмите на кнопку,<br>и суперкэшбэк ваш!</h1></section>
+  <div class="wheel" aria-hidden="true"></div>
+  <svg class="pin" viewBox="0 0 54 54" aria-hidden="true"><path fill="white" d="M54 0 9 20Q-9 27 9 34L54 54Z"/></svg>
+  <div class="meter">
+    <div class="caption">
+      <span>Сила раскрутки</span>
+      <div class="level" data-level="1">
+        <svg viewBox="0 0 20 28" aria-hidden="true">
+          <path fill="white"/>
+          <g class="sparks" fill="white">
+            <path d="M3 6Q2.4 3.5 0 3Q2.4 2.5 3 0Q3.6 2.5 6 3Q3.6 3.5 3 6Z"/>
+            <path d="M16 4Q15.6 2 13.8 1.5Q15.6 1 16-1Q16.4 1 18.2 1.5Q16.4 2 16 4Z"/>
+            <path d="M20 9Q19.6 7.5 18.2 7Q19.6 6.6 20 5Q20.4 6.6 21.8 7Q20.4 7.5 20 9Z"/>
+          </g>
+        </svg>
+        <b>1</b>
+      </div>
+    </div>
+    <div class="bars"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="terms">Действует до 8 ноября.<br>На следующей неделе — новая выгода!</div>
+  <div class="action"><button id="spin">Крутить скорее!</button></div>
+  <canvas class="confetti" width="804" height="1748"></canvas>
+  <div role="status" aria-live="polite" class="sr"></div>
+</main>
+</div>
+<script src="motion.js"></script>
+</body></html>
