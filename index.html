@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#121214">
   <title>Супербарабан</title>
   <link rel="stylesheet" href="style.css?v=3">
-<link rel="stylesheet" href="capsules.css?v=3">
+<link rel="stylesheet" href="capsules.css?v=4">
 </head>
 <body>
 <nav aria-label="Механики"><a href="#drum">Барабан</a><a href="#capsules">Капсулы</a></nav>
@@ -37,16 +37,16 @@
       <defs>
         <filter id="capsule-blue" color-interpolation-filters="sRGB">
           <feColorMatrix type="matrix" values="
-            .88 .02 0 0 .035
-            .01 .91 .01 0 .055
-            .02 .04 .86 0 .115
+            1.02 -.04 -.02 0 .01
+            -.03 1.02 0 0 .025
+            0 -.02 .99 0 .075
             0 0 0 1 0"/>
         </filter>
         <filter id="middle-blue" color-interpolation-filters="sRGB">
           <feColorMatrix type="matrix" values="
-            .58 .14 .02 0 .10
-            .04 .72 .02 0 .16
-            .02 .06 .61 0 .32
+            .68 .06 .01 0 .075
+            .02 .79 .01 0 .16
+            .01 .04 .69 0 .32
             0   0   0   1 0"/>
         </filter>
         <filter id="distant-blue" color-interpolation-filters="sRGB">
@@ -116,5 +116,5 @@
 <script src="motion.js?v=3"></script>
 <script src="vendor/lottie-light.js"></script>
 <script src="swipe.js"></script>
-<script src="capsules.js?v=3"></script>
+<script src="capsules.js?v=4"></script>
 </body></html>

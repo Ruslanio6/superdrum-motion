@@ -86,7 +86,7 @@ nav a.active {background:#464649;color:white}
   .head .jaw,.head .front,.rear {transition:none}
 }
 .egg {position:absolute;width:82px;height:116px;left:-41px;top:-58px;will-change:transform}
-.egg {z-index:3;filter:url(#capsule-blue) brightness(var(--light)) blur(var(--blur)) drop-shadow(0 3px 3px rgb(12 19 44 / 24%))}
+.egg {z-index:3;filter:url(#capsule-blue) brightness(var(--light)) blur(var(--blur)) drop-shadow(0 3px 3px rgb(23 64 154 / 16%))}
 .egg.distant:not(.enlarged) {z-index:0;filter:url(#distant-blue) blur(var(--blur))}
 .egg.middle-back:not(.enlarged) {filter:url(#middle-blue) blur(var(--blur))}
 .egg.enlarged {z-index:1;filter:url(#capsule-blue) var(--glow,brightness(1));width:246px;height:348px;left:-123px;top:-174px}
@@ -96,12 +96,12 @@ nav a.active {background:#464649;color:white}
 }
 .dome:before {
   content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse at 34% 38%,#b9d3e94d,transparent 48%),linear-gradient(115deg,#becdda70,#252140cb);
+  background:radial-gradient(ellipse at 34% 38%,#eafbff75,transparent 45%),linear-gradient(125deg,#b9edff85,#66b9ff80 52%,#2059ce9c);
   mask:url(icons/glass.png) center/100% 100%;
 }
 .egg .gem {transform:scale(1.12);transform-origin:50% 44%}
 .egg .gem:not(.star) {transform:scale(1.35)}
-.egg .gem {filter:drop-shadow(0 1px 1px rgb(0 0 0 / 12%)) hue-rotate(var(--gem))}
+.egg .gem {filter:drop-shadow(0 1px 1px rgb(24 66 161 / 14%)) hue-rotate(var(--gem))}
 .egg .shell {background-image:url(icons/base.png);filter:hue-rotate(var(--paint))}
 
 .egg .star {background-image:url(icons/star.png)}

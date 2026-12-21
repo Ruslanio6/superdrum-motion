@@ -49,7 +49,7 @@ function fillPile(){
       const prize=(index+palette*2)%5;
       const color=level===3 ? [3,0,1,0,2,3,2,1][index] : (index*3+palette+1)%4;
       const foreground=level===3 && y>450;
-      node.style.setProperty('--light',[1,1,.93,1.04][level]);
+      node.style.setProperty('--light',[1,1,1,1.04][level]);
       node.style.setProperty('--blur',foreground ? '1.05px' : ['1.4px','.65px','0px','0px'][level]);
       node.style.setProperty('--paint',paints[color]+'deg');
       const tint=level===3 && index===0 ? 0 : gems[prize];
