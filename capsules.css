@@ -16,8 +16,13 @@ nav a.active {background:#464649;color:white}
 .case {position:absolute;inset:0 14px;isolation:isolate}
 .rig {position:absolute;top:27px;left:0;z-index:2;will-change:transform}
 .rod {position:absolute;left:0;top:-27px;overflow:visible;pointer-events:none}
-.head {transform-origin:0 -54px;rotate:var(--swing);position:absolute;top:var(--depth);filter:url(#ice-metal)}
-.head > div,.rear {position:absolute;background:center/contain no-repeat}
+.head {transform-origin:0 -54px;rotate:var(--swing);position:absolute;top:var(--depth)}
+/* Tint each moving part directly, independent of the zero-size head container. */
+.head > div,.rear {
+  position:absolute;
+  background:center/contain no-repeat;
+  filter:grayscale(1) contrast(.61) brightness(.87) sepia(1) hue-rotate(177deg) saturate(1.55) brightness(var(--metal-light,1.42));
+}
 .head .hub {left:-58px;top:-67px;width:116px;height:106px;background-image:url(icons/claw-hub.png)}
 .head .jaw {
   width:90px;
@@ -46,7 +51,7 @@ nav a.active {background:#464649;color:white}
   background-image:url(icons/claw-rear.png);
   transform-origin:50% 15%;
   transform:perspective(180px) rotateX(calc(-1 * var(--pitch)));
-  filter:url(#ice-metal) brightness(.91);
+  --metal-light:1.29;
 }
 .head .jaw,.head .front,.rear {
   transition:transform var(--grip-time) var(--grip-ease);
