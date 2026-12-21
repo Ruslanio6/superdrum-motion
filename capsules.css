@@ -21,7 +21,7 @@ nav a.active {background:#464649;color:white}
 .head > div,.rear {
   position:absolute;
   background:center/contain no-repeat;
-  filter:grayscale(1) contrast(.61) brightness(.87) sepia(1) hue-rotate(177deg) saturate(1.55) brightness(var(--metal-light,1.42));
+  filter:url(#ice-metal) brightness(var(--metal-light,1));
 }
 .head .hub {left:-58px;top:-67px;width:116px;height:106px;background-image:url(icons/claw-hub.png)}
 .head .jaw {
@@ -51,7 +51,7 @@ nav a.active {background:#464649;color:white}
   background-image:url(icons/claw-rear.png);
   transform-origin:50% 15%;
   transform:perspective(180px) rotateX(calc(-1 * var(--pitch)));
-  --metal-light:1.29;
+  --metal-light:.91;
 }
 .head .jaw,.head .front,.rear {
   transition:transform var(--grip-time) var(--grip-ease);

@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s);
 const stage = $('#stage'), wheel = $('.wheel'), spin = $('#spin'), statusText = $('.sr');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const prizes = [
-  ['20%', 'Фастфуд', '#292a21', 'burger', 80],
+  ['20%', 'Фастфуд', '#292a21', 'burger-large', 80],
   ['15%', 'Такси', '#32271f', 'taxi', 64],
   ['700 ₽', 'Ламода', '#362327', 'lamoda', 64],
   ['700 ₽', 'Золотое Яблоко', '#282c29', 'apple', 64],

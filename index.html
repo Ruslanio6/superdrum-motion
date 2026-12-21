@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#121214">
   <title>Супербарабан</title>
   <link rel="stylesheet" href="style.css?v=3">
-<link rel="stylesheet" href="capsules.css?v=5">
+<link rel="stylesheet" href="capsules.css?v=7">
 </head>
 <body>
 <nav aria-label="Механики"><a href="#drum">Барабан</a><a href="#capsules">Капсулы</a></nav>
@@ -55,6 +55,13 @@
             .10 .46 .05 0 .39
             .04 .14 .14 0 .71
             0   0   0   1 0"/>
+        </filter>
+        <filter id="ice-metal" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues=".29 .41 .55 .72 .92"/>
+            <feFuncG type="table" tableValues=".40 .53 .67 .81 .96"/>
+            <feFuncB type="table" tableValues=".57 .70 .84 .94 1"/>
+          </feComponentTransfer>
         </filter>
       </defs>
     </svg>
@@ -106,7 +113,7 @@
   <div role="status" aria-live="polite" class="sr"></div>
 </main>
 </div>
-<script src="motion.js?v=3"></script>
+<script src="motion.js?v=4"></script>
 <script src="vendor/lottie-light.js"></script>
 <script src="swipe.js"></script>
 <script src="capsules.js?v=4"></script>
