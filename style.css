@@ -24,7 +24,7 @@ body {
 .phone {
   position:absolute;
   left:50%;
-  top:50%;
+  top:var(--phone-top,50%);
   width:436px;
   height:908px;
   transform:translate(-50%, -50%) scale(var(--scale,1));
@@ -155,7 +155,7 @@ header {
   transition:opacity .28s,transform .5s;
 }
 
-.intro h1 {
+.intro h1,.headline h1 {
   font-size:26px;
   line-height:32px;
   letter-spacing:-.3px;
@@ -396,6 +396,7 @@ canvas {
   opacity:1;
 }
 .win.open .token {
+  background-image:var(--reward-icon);
   left:75px;
   top:-128px;
   width:220px;

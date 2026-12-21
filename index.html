@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#121214">
   <title>Супербарабан</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="capsules.css?v=3">
 </head>
 <body>
+<nav aria-label="Механики"><a href="#drum">Барабан</a><a href="#capsules">Капсулы</a></nav>
 <div class="phone">
   <div class="hardware" aria-hidden="true">
     <i class="action-key"></i><i class="volume-up"></i><i class="volume-down"></i>
@@ -26,6 +28,65 @@
     </svg>
   </header>
   <button class="reset" aria-label="Начать заново" title="Начать заново"></button>
+
+  <section class="machine" hidden>
+    <div class="headline"><h1>Капсула выгоды</h1>
+      <p>Ведите пальцем по экрану,<br>чтобы поймать свой бонус</p>
+    </div>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <defs>
+        <filter id="capsule-blue" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="
+            .88 .02 0 0 .035
+            .01 .91 .01 0 .055
+            .02 .04 .86 0 .115
+            0 0 0 1 0"/>
+        </filter>
+        <filter id="middle-blue" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="
+            .58 .14 .02 0 .10
+            .04 .72 .02 0 .16
+            .02 .06 .61 0 .32
+            0   0   0   1 0"/>
+        </filter>
+        <filter id="distant-blue" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="
+            .23 .37 .06 0 .19
+            .10 .46 .05 0 .39
+            .04 .14 .14 0 .71
+            0   0   0   1 0"/>
+        </filter>
+        <filter id="ice-metal" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues=".29 .41 .55 .72 .92"/>
+            <feFuncG type="table" tableValues=".40 .53 .67 .81 .96"/>
+            <feFuncB type="table" tableValues=".57 .70 .84 .94 1"/>
+          </feComponentTransfer>
+        </filter>
+      </defs>
+    </svg>
+    <div class="case">
+
+      <div class="rear"></div>
+      <div class="pile"></div>
+      <div class="rig">
+        <svg class="rod" width="1" height="1" fill="none" stroke-linecap="round" aria-hidden="true">
+          <path id="cable" stroke="#526d94" stroke-width="7"/>
+          <path stroke="#9ebadc" stroke-width="5" transform="translate(-.4 0)"/>
+          <path stroke="#e6f3ff" stroke-width="1.6" transform="translate(-1.3 0)"/>
+        </svg>
+        <div class="head">
+          <div class="jaw left"></div>
+          <div class="jaw right"></div>
+          <div class="front"></div>
+          <div class="hub"></div>
+        </div>
+      </div>
+    </div>
+    <button class="gesture" aria-label="Удерживайте и ведите пальцем по экрану">
+      <span class="swipe-hint" aria-hidden="true"></span>
+    </button>
+  </section>
   <section class="intro"><h1>Нажмите на кнопку,<br>и суперкэшбэк ваш!</h1></section>
   <div class="wheel" aria-hidden="true"></div>
   <svg class="pin" viewBox="0 0 54 54" aria-hidden="true"><path fill="white" d="M54 0 9 20Q-9 27 9 34L54 54Z"/></svg>
@@ -52,5 +113,8 @@
   <div role="status" aria-live="polite" class="sr"></div>
 </main>
 </div>
-<script src="motion.js?v=2"></script>
+<script src="motion.js?v=3"></script>
+<script src="vendor/lottie-light.js"></script>
+<script src="swipe.js"></script>
+<script src="capsules.js?v=3"></script>
 </body></html>

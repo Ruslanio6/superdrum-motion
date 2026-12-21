@@ -21,12 +21,15 @@ ctx.scale(2,2);
 light.scale(2,2);
 const boosts = [];
 let lightFrame;
-const phone = $('.phone');
+const phone = $('.phone'), tabs = $('nav');
 function fit() {
   const {clientWidth: width, clientHeight: height} = document.body;
   const gap = Math.min(32, width * .025, height * .032);
+  const controls = tabs.offsetHeight + Math.min(18,height*.018);
   const scale = Math.min((width - gap*2) / phone.offsetWidth,
-                         (height - gap*2) / phone.offsetHeight, 1.25);
+                         (height - controls - gap*2) / phone.offsetHeight, 1.25);
+  tabs.style.setProperty('--tabs-top',(height-controls-phone.offsetHeight*scale)/2+'px');
+  phone.style.setProperty('--phone-top',(height+controls)/2+'px');
   phone.style.setProperty('--scale', scale);
 }
 fit();
@@ -42,6 +45,8 @@ function draw(position) {
       card.querySelector('.name').textContent = prize[1];
       card.style.setProperty('--tile', prize[2]);
       card.style.setProperty('--icon', 'url("icons/'+prize[3]+'.png")');
+      const largeIcon=['lamoda','apple','tech'].includes(prize[3]) ? prize[3]+'-large' : prize[3];
+      card.style.setProperty('--reward-icon', 'url("icons/'+largeIcon+'.png")');
       card.style.setProperty('--size', prize[4]+'px');
     }
     const d = slot-position, a = Math.abs(d);
@@ -297,10 +302,10 @@ function confetti(){
   }
   confettiFrame=requestAnimationFrame(paint);
 }
-function reveal(card){
+function reveal(card, reward){
   phase='reward';stage.className='reveal';
   spin.hidden=true;
-  wheel.removeAttribute('aria-hidden');statusText.textContent='Ваша награда — 15% кэшбэка на такси';
+  wheel.removeAttribute('aria-hidden');statusText.textContent='Ваша награда — '+card.innerText;
   const duration=reduced.matches?1:760;
   for(const other of cards.filter(c=>c!==card)){
     other.setAttribute('aria-hidden','true');
@@ -312,12 +317,17 @@ function reveal(card){
   const before=elements.map(e=>e.getBoundingClientRect());
   card.classList.add('open');
   card.insertAdjacentHTML('beforeend','<div class="details">Кэшбэк за оплату поездок в такси<br>и чаевые водителям</div><div class="buttons"><button id="again">Крутить ещё</button><button id="claim">Забрать</button></div>');
+  if(reward) card.querySelector('.details').textContent=reward;
   // Measure the final pose in local coordinates, then animate each existing layer from its wheel pose.
   const scale=stage.getBoundingClientRect().width/402;
   card.style.transition='none';
   void card.offsetWidth;
   const after=elements.map(e=>e.getBoundingClientRect());
-  card.animate([
+  card.animate(reward ? [
+    {transform:"scale(.48)",opacity:0},
+    {transform:"scale(1.025)",opacity:1,offset:.74},
+    {transform:"none",opacity:1}
+  ] : [
     {left:'20px',width:'362px',top:'381px',height:'96px',borderRadius:'30px',color:'#ddd'},
     {left:'16px',width:'370px',top:'292px',height:'324px',borderRadius:'32px',color:'#251f1d'}
   ],{duration,easing:'cubic-bezier(.2,.78,.24,1)'});
@@ -330,8 +340,8 @@ function reveal(card){
   }
   elements.forEach((el,i)=>{
     const a=before[i],b=after[i];
-    const dx=(a.left+a.width/2-b.left-b.width/2)/scale-4;
-    const dy=(a.top+a.height/2-b.top-b.height/2)/scale-89;
+    const dx=reward?0:(a.left+a.width/2-b.left-b.width/2)/scale-4;
+    const dy=reward?15:(a.top+a.height/2-b.top-b.height/2)/scale-89;
     const ratio=i===0 ? .5 : .72;
     if(i===2){
       el.animate([
